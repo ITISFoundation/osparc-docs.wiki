@@ -15,3 +15,6 @@
 
 ## Registry
 * Private registry needs to behave like a deamon
+
+## Notebooks
+* Checkout Google's [Cloud Data Lab](https://cloud.google.com/datalab/)
