@@ -18,3 +18,6 @@
 
 ## Notebooks
 * Checkout Google's [Cloud Data Lab](https://cloud.google.com/datalab/)
+
+## DevOps
+* Checkout Site Reliability Engineering Book [SRE](https://landing.google.com/sre/book.html)
