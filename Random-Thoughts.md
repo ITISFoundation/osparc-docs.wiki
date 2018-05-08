@@ -22,3 +22,6 @@
 ## DevOps
 * Checkout Site Reliability Engineering Book [SRE](https://landing.google.com/sre/book.html)
 * Checkout [StackDriver](https://cloud.google.com/stackdriver/)
+
+## Data
+* Google can handle batch and streaming data with the same API
