@@ -1,7 +1,8 @@
 ## Dockerfiles
 
 * Python based services should always derive from `python:3.6-alpine` ? 
-* What timezone to use and how to define? DB best practice suggests to use utc
+* What timezone to use and how to define? DB best practice suggests to use utc but how to make sure that works throughout all images?
+
 
 ## DB
 
@@ -11,3 +12,6 @@
 
 * Does it make sense to have websockets for webserver-director communication?
 * Swagger API from yaml or code?
+
+## Registry
+* Private registry needs to behave like a deamon
