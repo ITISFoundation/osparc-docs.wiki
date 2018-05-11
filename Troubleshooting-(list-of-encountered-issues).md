@@ -1,4 +1,4 @@
-# script does not run
+# script does not run inside a docker container
 ### symptoms:
 - code checked out on a windows host
 - docker container running on a windows host
