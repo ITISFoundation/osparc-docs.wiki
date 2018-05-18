@@ -12,7 +12,7 @@
 ## Named volume mounts
 ### Pass volume from one container to the next (as in the sidecar)
 
-Container A uses a named volume mount `mountA` from the host. If A wants to pass that mount to another dynamically created container B, this volume mount becomes `PROJECT_mountA` where `PROJECT` by default is the parent directory name where the corresponding docker-compose file sits. It can also be define as
+Container A uses a named volume mount `mountA` from the host. If A wants to pass that mount to another dynamically created container B, this volume mount becomes `PROJECT_mountA` where `PROJECT` by default is the parent directory name where the corresponding docker-compose file sits. It can be redefined as
 ```
 docker-compose -p other_name up
 ```
