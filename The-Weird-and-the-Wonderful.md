@@ -9,6 +9,9 @@
 **### **solution****:
 - ensure the script (e.g. boot.sh) copied into the docker image has LF (Unix type) endings and not CRLF (Windows type)
 
+### Windows: allow using docker inside the bash subsystem
+[running docker on bash on windows](https://blog.jayway.com/2017/04/19/running-docker-on-bash-on-windows/)
+
 ### Named volume mounts
 ****Pass volume from one container to the next (as in the sidecar)****
 
