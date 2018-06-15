@@ -254,3 +254,31 @@ Server: AmazonS3
   </Upload>
 </ListMultipartUploadsResult>
 ```
+
+# Generating the Authentication Header
+
+```python
+import base64
+import hmac
+import sha
+VERB="POST"
+CONTENT-MD5=""
+CONTENT-TYPE=""
+DATE="Mon, 1 Nov 2010 20:34:56 GMT"
+CanonicalizedAmzHeaders="application/octet-stream"
+CanonicalizedResource="/example-object"
+AWSAccessKeyId="1234567"
+AWSAccessSecret="1234567"
+
+authorization = "AWS " + AWSAccessKeyId + ":"  
+  + base64.encodestring(
+      hmac.new(AWSAccessSecret,
+        VERB + "\n" 
+        + CONTENT-MD5 + "\n" 
+        + CONTENT-TYPE + "\n" 
+        + DATE + "\n" 
+        + CanonicalizedAmzHeaders + "\n" 
+	+ CanonicalizedResource
+      ).digest()
+    ).strip()
+```
