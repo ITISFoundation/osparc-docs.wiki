@@ -1,0 +1,161 @@
+# Initiate the Upload
+<https://docs.aws.amazon.com/AmazonS3/latest/API/mpUploadInitiate.html>
+
+## Request
+```http
+POST /example-object?uploads HTTP/1.1
+Host: example-bucket.s3.amazonaws.com
+Date: Mon, 1 Nov 2010 20:34:56 GMT
+Authorization: authorization string
+```
+
+## Response
+
+```http
+HTTP/1.1 200 OK   
+x-amz-id-2: 36HRCaIGp57F1FvWvVRrvd3hNn9WoBGfEaCVHTCt8QWf00qxdHazQUgfoXAbhFWD   
+x-amz-request-id: 50FA1D691B62CA43   
+Date: Wed, 28 May 2014 19:34:58 GMT   
+x-amz-server-side-encryption-customer-algorithm: AES256   
+x-amz-server-side-encryption-customer-key-MD5: ZjQrne1X/iTcskbY2m3tFg==   
+Transfer-Encoding: chunked   
+```
+```xml 
+<?xml version="1.0" encoding="UTF-8"?>
+<InitiateMultipartUploadResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+ <Bucket>example-bucket</Bucket>
+ <Key>example-object</Key>
+ <UploadId>EXAMPLEJZ6e0YupT2h66iePQCc9IEbYbD...</UploadId>
+</InitiateMultipartUploadResult>  
+```
+
+# Upload a Part
+<https://docs.aws.amazon.com/AmazonS3/latest/API/mpUploadUploadPart.html>
+
+## Request
+```http
+PUT /example-object?partNumber=1&uploadId=EXAMPLEJZ6e0YupT2h66iePQCc9IEbYbD... HTTP/1.1
+Host: example-bucket.s3.amazonaws.com
+Date:  Mon, 1 Nov 2010 20:34:56 GMT
+Content-Length: 10485760
+Content-MD5: pUNXr/BjKK5G2UKvaRRrOA==
+Authorization: authorization string
+
+***part data omitted***
+```
+
+## Response
+```http
+HTTP/1.1 200 OK
+x-amz-id-2: Vvag1LuByRx9e6j5Onimru9pO4ZVKnJ2Qz7/C1NPcfTWAtRPfTaOFg==
+x-amz-request-id: 656c76696e6727732072657175657374
+Date:  Mon, 1 Nov 2010 20:34:56 GMT
+ETag: "b54357faf0632cce46e942fa68356b38"
+Content-Length: 0
+Connection: keep-alive
+Server: AmazonS3
+```
+The response includes the ETag header. You need to retain this value for use when you send the Complete Multipart Upload request.
+
+# Completing the Multipart Upload
+<https://docs.aws.amazon.com/AmazonS3/latest/API/mpUploadComplete.html>
+
+## Request
+```http
+POST /example-object?uploadId=EXAMPLEJZ6e0YupT2h66iePQCc9IEbYbD... HTTP/1.1
+Host: example-bucket.s3.amazonaws.com
+Date:  Mon, 1 Nov 2010 20:34:56 GMT
+Content-Length: 391
+Authorization: authorization string
+```
+```xml
+<CompleteMultipartUpload>
+  <Part>
+    <PartNumber>1</PartNumber>
+    <ETag>"a54357aff0632cce46d942af68356b38"</ETag>
+  </Part>
+  <Part>
+    <PartNumber>2</PartNumber>
+    <ETag>"0c78aef83f66abc1fa1e8477f296d394"</ETag>
+  </Part>
+  <Part>
+    <PartNumber>3</PartNumber>
+    <ETag>"acbd18db4cc2f85cedef654fccc4a4d8"</ETag>
+  </Part>
+</CompleteMultipartUpload>
+```
+
+## Response 
+```http
+HTTP/1.1 200 OK
+x-amz-id-2: Uuag1LuByRx9e6j5Onimru9pO4ZVKnJ2Qz7/C1NPcfTWAtRPfTaOFg==
+x-amz-request-id: 656c76696e6727732072657175657374
+Date: Mon, 1 Nov 2010 20:34:56 GMT
+Connection: close
+Server: AmazonS3
+```
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<CompleteMultipartUploadResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+  <Location>http://Example-Bucket.s3.amazonaws.com/Example-Object</Location>
+  <Bucket>Example-Bucket</Bucket>
+  <Key>Example-Object</Key>
+  <ETag>"3858f62230ac3c915f300c664312c11f-9"</ETag>
+</CompleteMultipartUploadResult>
+```
+
+# List Parts of a MultiPart Upload
+<https://docs.aws.amazon.com/AmazonS3/latest/API/mpUploadListParts.html>
+
+## Request
+```http
+GET /example-object?uploadId=EXAMPLEJZ6e0YupT2h66iePQCc9IEbYbD...&max-parts=2&part-number-marker=1 HTTP/1.1
+Host: example-bucket.s3.amazonaws.com
+Date: Mon, 1 Nov 2010 20:34:56 GMT
+Authorization: authorization string
+```
+where the `part-number-marker` is a pointer where the part listing should start.
+
+## Response
+```http
+HTTP/1.1 200 OK
+x-amz-id-2: Uuag1LuByRx9e6j5Onimru9pO4ZVKnJ2Qz7/C1NPcfTWAtRPfTaOFg==
+x-amz-request-id: 656c76696e6727732072657175657374
+Date: Mon, 1 Nov 2010 20:34:56 GMT
+Content-Length: 985
+Connection: keep-alive
+Server: AmazonS3
+```
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<ListPartsResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+  <Bucket>example-bucket</Bucket>
+  <Key>example-object</Key>
+  <UploadId>XXBsb2FkIElEIGZvciBlbHZpbmcncyVcdS1tb3ZpZS5tMnRzEEEwbG9hZA</UploadId>
+  <Initiator>
+      <ID>arn:aws:iam::111122223333:user/some-user-11116a31-17b5-4fb7-9df5-b288870f11xx</ID>
+      <DisplayName>umat-user-11116a31-17b5-4fb7-9df5-b288870f11xx</DisplayName>
+  </Initiator>
+  <Owner>
+    <ID>75aa57f09aa0c8caeab4f8c24e99d10f8e7faeebf76c078efc7c6caea54ba06a</ID>
+    <DisplayName>someName</DisplayName>
+  </Owner>
+  <StorageClass>STANDARD</StorageClass>
+  <PartNumberMarker>1</PartNumberMarker>
+  <NextPartNumberMarker>3</NextPartNumberMarker>
+  <MaxParts>2</MaxParts>
+  <IsTruncated>true</IsTruncated>
+  <Part>
+    <PartNumber>2</PartNumber>
+    <LastModified>2010-11-10T20:48:34.000Z</LastModified>
+    <ETag>"7778aef83f66abc1fa1e8477f296d394"</ETag>
+    <Size>10485760</Size>
+  </Part>
+  <Part>
+    <PartNumber>3</PartNumber>
+    <LastModified>2010-11-10T20:48:33.000Z</LastModified>
+    <ETag>"aaaa18db4cc2f85cedef654fccc4a4x8"</ETag>
+    <Size>10485760</Size>
+  </Part>
+</ListPartsResult>
+```
