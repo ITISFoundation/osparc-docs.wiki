@@ -258,6 +258,8 @@ Server: AmazonS3
 # Generating the Authentication Header
 <https://s3.amazonaws.com/doc/s3-developer-guide/RESTAuthentication.html>
 
+The Authorization header is the hash of the secret key plus a bunch of information from the request to be sent. Mostly header fields.
+
 The `Content-Md5` and `Content-Type` headers are optional, and if left out in the
 request they have to be set to empty for the signature too. Note that the "\n" still has to be added.
 
@@ -268,7 +270,7 @@ import sha
 verb="POST"
 content_md5=""
 content_type=""
-DATE="Mon, 1 Nov 2010 20:34:56 GMT"
+date="Mon, 1 Nov 2010 20:34:56 GMT"
 CanonicalizedAmzHeaders=""
 CanonicalizedResource="/example-object"
 AWSAccessKeyId="12345678"
