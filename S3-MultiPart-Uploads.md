@@ -258,13 +258,16 @@ Server: AmazonS3
 # Generating the Authentication Header
 <https://s3.amazonaws.com/doc/s3-developer-guide/RESTAuthentication.html>
 
+The `Content-Md5` and `Content-Type` headers are optional, and if left out in the
+request they have to be set to empty for the signature too. Note that the "\n" still has to be added.
+
 ```python
 import base64
 import hmac
 import sha
 verb="POST"
 content_md5=""
-content_type="appliaction/octet-stream"
+content_type=""
 DATE="Mon, 1 Nov 2010 20:34:56 GMT"
 CanonicalizedAmzHeaders=""
 CanonicalizedResource="/example-object"
