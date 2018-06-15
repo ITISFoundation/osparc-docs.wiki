@@ -191,6 +191,7 @@ Date: Mon, 1 Nov 2010 20:34:56 GMT
 Authorization: authorization string
 ```
 ## Response
+```http
 HTTP/1.1 200 OK
 x-amz-id-2: Uuag1LuByRx9e6j5Onimru9pO4ZVKnJ2Qz7/C1NPcfTWAtRPfTaOFg==
 x-amz-request-id: 656c76696e6727732072657175657374
