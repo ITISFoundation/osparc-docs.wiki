@@ -159,3 +159,24 @@ Server: AmazonS3
   </Part>
 </ListPartsResult>
 ```
+# Abort a MultiPart Upload
+<https://docs.aws.amazon.com/AmazonS3/latest/API/mpUploadAbort.html>
+
+## Request
+```http
+DELETE /example-object?uploadId=EXAMPLEJZ6e0YupT2h66iePQCc9IEbYbD... HTTP/1.1
+Host: example-bucket.s3.amazonaws.com
+Date:  Mon, 1 Nov 2010 20:34:56 GMT
+Authorization: authorization string
+```
+
+## Response
+```http
+HTTP/1.1 204 OK
+x-amz-id-2: Weag1LuByRx9e6j5Onimru9pO4ZVKnJ2Qz7/C1NPcfTWAtRPfTaOFg==
+x-amz-request-id: 996c76696e6727732072657175657374
+Date:  Mon, 1 Nov 2010 20:34:56 GMT
+Content-Length: 0
+Connection: keep-alive
+Server: AmazonS3
+```
