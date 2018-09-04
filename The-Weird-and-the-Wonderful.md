@@ -20,6 +20,13 @@
 1. [The workflow](https://blogs.msdn.microsoft.com/commandline/2017/12/08/cross-post-wsl-interoperability-with-docker/)
 2. [Installation of docker in WSL](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
 3. [Installation of docker-compose in WSL](https://docs.docker.com/compose/install/#install-compose)
+4. The following shall be done to ensure correct mounting of volumes in docker from WSL (https://github.com/Microsoft/WSL/issues/1854):
+```bash
+sudo mkdir /c
+sudo mount --bind /mnt/c /c
+cd /c/path/to/project
+docker-compose ...
+```
 
 ### Named volume mounts
 ****Pass volume from one container to the next (as in the sidecar)****
