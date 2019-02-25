@@ -8,6 +8,9 @@
 ****solution****:
 - move the ENTRYPOINT and CMD after the last FROM clause
 
+
+***
+
 ### script does not run inside a docker container
 ****symptoms****:
 - code checked out on a windows host
@@ -18,13 +21,16 @@
 ****solution****:
 - ensure the script (e.g. boot.sh) copied into the docker image has LF (Unix type) endings and not CRLF (Windows type)
 
+
+***
+
 ### Windows: allow using docker inside the bash subsystem
 
 ## using symlinks
 
 [running docker on bash on windows](https://blog.jayway.com/2017/04/19/running-docker-on-bash-on-windows/)
 
-## using a TLS connexion from the linux client to the windows docker engine
+## using a TLS connexion from the linux client ([WSL]) to the windows docker engine
 
 1. [The workflow](https://blogs.msdn.microsoft.com/commandline/2017/12/08/cross-post-wsl-interoperability-with-docker/)
 2. [Installation of docker in WSL](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
@@ -37,6 +43,8 @@ cd /c/path/to/project
 docker-compose ...
 ```
 
+***
+
 ### Named volume mounts
 ****Pass volume from one container to the next (as in the sidecar)****
 
@@ -44,3 +52,27 @@ Container A uses a named volume mount `mountA` from the host. If A wants to pass
 ```
 docker-compose -p other_name up
 ```
+
+***
+
+### Mounting folders in the [WSL]'s home directory
+
+- if you open [WSL] console, your home directory is actually at ``%userprofile%\AppData\Local\lxss\home`` in the windows file system
+- If you try mounting volumes within the [WSL]'s home directory into a docker container you will find that it does not work out of the box:
+```shell
+ cd
+ docker run -it -v $(pwd):/devel alpine /bin/sh -c "ls /devel"
+```
+- [vscode] is also having troubles recognizing the paths, e.g. when opening terminal for a given path 
+- The reason seems related with the permissions associated to that folder although I still did not investigated
+
+- Proposed **workaround**: avoid home and checkout all your code outside, e.g. under ``/c/devp``
+
+
+***
+
+
+<!--  KEEP THE BOTTOM ONLY FOR REFERENCES -->
+
+[WSL]:https://docs.microsoft.com/en-us/windows/wsl/install-win10
+[vscode]:https://code.visualstudio.com/
