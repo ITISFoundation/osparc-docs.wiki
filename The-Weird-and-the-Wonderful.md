@@ -27,12 +27,12 @@ Learning from our own mistakes ... a collection of unexpected issues and some wo
 ***
 
 ### Windows: allow using docker inside the bash subsystem
-
-## using symlinks
+#### using symlinks
 
 [running docker on bash on windows](https://blog.jayway.com/2017/04/19/running-docker-on-bash-on-windows/)
 
-## using a TLS connexion from the linux client ([WSL]) to the windows docker engine
+
+#### using a TLS connexion from the linux client ([WSL]) to the windows docker engine
 
 1. [The workflow](https://blogs.msdn.microsoft.com/commandline/2017/12/08/cross-post-wsl-interoperability-with-docker/)
 2. [Installation of docker in WSL](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
