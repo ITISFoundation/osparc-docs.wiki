@@ -1,5 +1,7 @@
 # Docker related issues
 
+Learning from our own mistakes ... a collection of unexpected issues and some workarounds to avoid the pain
+
 ### docker image is not runnable when build under linux
 ****symptoms****:
 - portainer logs are not showing anything, checking manually on the running node also shows nothing
