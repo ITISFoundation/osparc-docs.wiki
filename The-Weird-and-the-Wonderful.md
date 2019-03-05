@@ -26,13 +26,13 @@ Learning from our own mistakes ... a collection of unexpected issues and some wo
 
 ***
 
-### Windows: allow using docker inside the bash subsystem
+## Windows: allow using docker inside the bash subsystem
 #### using symlinks
 
 [running docker on bash on windows](https://blog.jayway.com/2017/04/19/running-docker-on-bash-on-windows/)
 
 
-#### using a TLS connexion from the linux client ([WSL]) to the windows docker engine
+#### using a TLS connexion from the linux client ([WSL]) to the windows docker engine (better)
 
 1. [The workflow](https://blogs.msdn.microsoft.com/commandline/2017/12/08/cross-post-wsl-interoperability-with-docker/)
 2. [Installation of docker in WSL](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
@@ -44,7 +44,21 @@ sudo mount --bind /mnt/c /c
 cd /c/path/to/project
 docker-compose ...
 ```
-
+5. Create a docker setup script in home folder that will automatically mount the c drive such that docker-compose is happy and start the docker-relay Go script.
+```bash
+nano setup_docker.sh
+```
+copy-paste the following script:
+```bash
+#!/bin/bash
+echo "linking /c to /mnt/c"
+if [ ! -e /c ]; then
+  sudo mkdir /c;
+fi
+sudo mount --bind /mnt/c /c
+echo "starting docker relay.."
+sudo ./docker-relay &
+```
 ***
 
 ### Named volume mounts
