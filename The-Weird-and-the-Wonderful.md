@@ -87,6 +87,12 @@ docker-compose -p other_name up
 
 ***
 
+## Windows: Volume mount does not work
+
+Symptom: You cannot mount windows host volumes into your docker image anymore using docker run -v a:b ?
+Solution: Got to the docker daemon settings --> Shared Drives and uncheck the relevant drives, apply, check the relvant drives, apply. And there you go. Typically happens after you switch from windows to linux container and vice versa
+
+***
 
 <!--  KEEP THE BOTTOM ONLY FOR REFERENCES -->
 
